@@ -204,7 +204,7 @@ li:not(.open) .files{opacity:0;transform:translateY(10px)}li:not(.open) .shut{op
 .lk b::before,.lk>span:first-child:not(:has(b))::before,.sealed h1::before{content:"";display:inline-block;width:.85em;height:.85em;margin-right:.42em;vertical-align:-.08em;background:currentColor;opacity:.75;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.500'/%3E%3Cpath d='M8 10.500V7.500a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.500'/%3E%3Cpath d='M8 10.500V7.500a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
 .albums .lk b{color:#d3c2b5}.sealed .text{font-size:clamp(20px,2vw,24px)}
 /* phones only (760px and less). The laptop version must not change: everything new is hidden above that width */
-.reach,.sheet,.top .ct,.moreme,.swipe,.shelf{display:none}
+.reach,.sheet,.top .ct,.moreme,.swipe,.kinds{display:none}
 @media(max-width:760px){
 .top .tl{display:none}.top .ct{display:flex;color:var(--gold)}
 .hero .sq{display:none}
@@ -248,8 +248,8 @@ li:not(.open) .files{opacity:0;transform:translateY(10px)}li:not(.open) .shut{op
 /* rows that swipe: dots and arrows under them, and a switch over the two albums */
 .swipe{display:flex;align-items:center;gap:8px;margin-top:10px}.swipe span{display:flex;gap:7px;margin-right:auto}.swipe i{width:8px;height:8px;border-radius:8px;background:#ffb48a4d;transition:background .2s}.swipe .on{width:24px;background:var(--gold)}
 .swipe button{width:48px;height:48px;display:grid;place-items:center;border-radius:6px;background:#ffb48a26;color:#f8efe7;transition:opacity .2s}.swipe button:active{background:#ffb48a59}.swipe .no{opacity:.35}
-.shelf{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:20px;padding:4px;border-radius:8px;background:#ffb48a1f}.shelf button{min-height:44px;border-radius:6px;text-align:center;font-weight:600;font-size:16px;color:#dccdc1;transition:background .2s,color .2s}.shelf [aria-pressed=true]{background:var(--gold);color:#170903}
-.albums.two .shelf{background:#ffffff1f}.albums.two .shelf [aria-pressed=true]{background:#fff;color:#000}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:20px;padding:4px;border-radius:8px;background:#ffb48a1f}.kinds button{min-height:44px;border-radius:6px;text-align:center;font-weight:600;font-size:16px;color:#dccdc1;transition:background .2s,color .2s}.kinds [aria-pressed=true]{background:var(--gold);color:#170903}
+.albums.two .kinds{background:#ffffff1f}.albums.two .kinds [aria-pressed=true]{background:#fff;color:#000}
 /* the findings window fits the screen, and the icons in both windows have names */
 .split{padding-right:var(--pad)}.txt{padding-right:0}.split .win{border-right:1px solid var(--line);border-radius:10px}.split .body{padding:18px 14px 20px}.split .labels{padding-right:0}.split .ph,.split .pane>:is(.cards,.fnd,.wl,.steps,.self,.big,.btns){margin-right:0}.split .h-wave{margin-right:0}
 .labels button{display:flex;align-items:center;gap:12px;width:100%}.labels button em{margin-left:auto;font-size:0}.labels button em b{font-size:14px}.labels button::after,.labels button.on::after{width:14px;text-align:center}.labels button::after{content:"+"}.labels button.on::after{content:"–"}
@@ -2999,7 +2999,7 @@ for(const [q,what] of [['.true','story'],['.exam ol','computer'],['.tools>div','
   n.innerHTML='<span aria-hidden="true">'+'<i></i>'.repeat(row.children.length)+'</span>'+arrow('M19 12H5M11 6l-6 6 6 6','Previous '+what)+arrow('M5 12h14M13 6l6 6-6 6','Next '+what);row.after(n);const dots=$('i',n),[l,r]=$('button',n);let now=0;
   l.addEventListener('click',()=>go(row,Math.max(0,now-1)));r.addEventListener('click',()=>go(row,Math.min(dots.length-1,now+1)));
   follow(row,i=>{now=i;dots.forEach((d,k)=>d.classList.toggle('on',k===i));l.classList.toggle('no',!i);r.classList.toggle('no',i===dots.length-1);l.setAttribute('aria-disabled',!i);r.setAttribute('aria-disabled',i===dots.length-1)})}
-const shelf=document.querySelector('.records');if(shelf&&shelf.children.length>1){const n=document.createElement('nav');n.className='shelf';n.setAttribute('aria-label','Kinds of writeups');
+const shelf=document.querySelector('.records');if(shelf&&shelf.children.length>1){const n=document.createElement('nav');n.className='kinds';n.setAttribute('aria-label','Kinds of writeups');
   [...shelf.children].forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a.querySelector('h3').textContent;b.addEventListener('click',()=>go(shelf,i));n.append(b)});shelf.before(n);const bs=$('button',n);follow(shelf,i=>bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i)))}
 // the menu marks the part you are in; writeups belong to Writeups
 const links=$('.top a:not([aria-label])'),parts=$('#home,#about,#findings,#writing,#chain,#tools,#contact');let part='';
