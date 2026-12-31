@@ -204,7 +204,7 @@ li:not(.open) .files{opacity:0;transform:translateY(10px)}li:not(.open) .shut{op
 .lk b::before,.lk>span:first-child:not(:has(b))::before,.sealed h1::before{content:"";display:inline-block;width:.85em;height:.85em;margin-right:.42em;vertical-align:-.08em;background:currentColor;opacity:.75;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.500'/%3E%3Cpath d='M8 10.500V7.500a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.500'/%3E%3Cpath d='M8 10.500V7.500a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
 .albums .lk b{color:#d3c2b5}.sealed .text{font-size:clamp(20px,2vw,24px)}
 /* phones only (760px and less). The laptop version must not change: everything new is hidden above that width */
-.reach,.sheet,.top .ct,.moreme{display:none}
+.reach,.sheet,.top .ct,.moreme,.swipe,.shelf{display:none}
 @media(max-width:760px){
 .top .tl{display:none}.top .ct{display:flex;color:var(--gold)}
 .hero .sq{display:none}
@@ -227,7 +227,7 @@ li:not(.open) .files{opacity:0;transform:translateY(10px)}li:not(.open) .shut{op
 .split{margin-top:56px;padding-block:56px}.split .txt p+p{display:none}.split .win{margin-top:26px}.split .body{padding-bottom:20px}.split .wave{height:110px}
 .labels{gap:14px}.labels .nm{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:4px 0}.labels .nm+small{display:none}.labels .nm em{flex:none;margin-left:auto}.labels .nm em span{display:none}.labels .nm::after,.labels .on.nm::after{content:"→";color:#b4b4b4}.labels button{min-height:44px}
 /* writeups */
-.tools,.albums{padding-top:64px}.albums h4,.albums h4~ol{display:none}.albums [data-list=Research]>li:nth-child(n+5){display:none}.albums article li small{display:none}.albums li a{padding:13px 0}.albums .btns{margin-top:18px}.albums .meta{margin-top:3px}
+.tools,.albums{padding-top:64px}.albums h4,.albums h4~ol{display:none}.records [data-list=Research]>li:nth-child(n+5){display:none}.albums article li small{display:none}.albums li a{padding:13px 0}.albums .btns{margin-top:18px}.albums .meta{margin-top:3px}
 /* the two albums: a shelf you swipe. The record slides out of the sleeve you stop at, and the room goes black for Hack The Box */
 .albums{position:relative;isolation:isolate;padding-bottom:30px}.albums::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000,#000 90px,#000 calc(100% - 90px),#0000);opacity:0;transition:opacity .5s}.albums.two::before{opacity:1}
 .records{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);margin:20px calc(var(--pad)*-1) 0;padding:6px var(--pad) 10px;gap:20px;scrollbar-width:none;overscroll-behavior-x:contain}.records::-webkit-scrollbar{display:none}
@@ -242,6 +242,21 @@ li:not(.open) .files{opacity:0;transform:translateY(10px)}li:not(.open) .shut{op
 .end{padding-top:76px;padding-bottom:190px}
 /* a title that only repeats the one above it */
 .split .pane[data-p=findings]>h2:first-child,.stage .pane[data-p=home]>.ph{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the menu: a line under the part you are in, and a section stops below the menu, not under it */
+.top a{position:relative}.top a[aria-current]::after{content:"";position:absolute;left:9px;right:9px;bottom:7px;height:2px;border-radius:2px;background:#ff7a3d}
+#about,#findings,#writing,#chain,#tools{scroll-margin-top:42px}
+/* rows that swipe: dots and arrows under them, and a switch over the two albums */
+.swipe{display:flex;align-items:center;gap:8px;margin-top:10px}.swipe span{display:flex;gap:7px;margin-right:auto}.swipe i{width:8px;height:8px;border-radius:8px;background:#ffb48a4d;transition:background .2s}.swipe .on{width:24px;background:var(--gold)}
+.swipe button{width:48px;height:48px;display:grid;place-items:center;border-radius:6px;background:#ffb48a26;color:#f8efe7;transition:opacity .2s}.swipe button:active{background:#ffb48a59}.swipe .no{opacity:.35}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:20px;padding:4px;border-radius:8px;background:#ffb48a1f}.shelf button{min-height:44px;border-radius:6px;text-align:center;font-weight:600;font-size:16px;color:#dccdc1;transition:background .2s,color .2s}.shelf [aria-pressed=true]{background:var(--gold);color:#170903}
+.albums.two .shelf{background:#ffffff1f}.albums.two .shelf [aria-pressed=true]{background:#fff;color:#000}
+/* the findings window fits the screen, and the icons in both windows have names */
+.split{padding-right:var(--pad)}.txt{padding-right:0}.split .win{border-right:1px solid var(--line);border-radius:10px}.split .body{padding:18px 14px 20px}.split .labels{padding-right:0}.split .ph,.split .pane>:is(.cards,.fnd,.wl,.steps,.self,.big,.btns){margin-right:0}.split .h-wave{margin-right:0}
+.labels button{display:flex;align-items:center;gap:12px;width:100%}.labels button em{margin-left:auto;font-size:0}.labels button em b{font-size:14px}.labels button::after,.labels button.on::after{width:14px;text-align:center}.labels button::after{content:"+"}.labels button.on::after{content:"–"}
+.win .side{padding:8px 4px!important}.win .side a{flex:1;width:auto;text-decoration:none;height:52px;grid-template-rows:auto auto;align-content:center;justify-items:center;gap:5px}.win .side a::after{content:attr(title);font-size:11px;font-weight:500;line-height:1;white-space:nowrap}
+/* code in writeups wraps, so no part of a command hides past the edge */
+.text pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.7;padding:16px}.text pre code{overflow-wrap:anywhere;white-space:inherit}
+.text .scroll{background:linear-gradient(90deg,var(--bg) 30%,#0000) 0 0/40px 100% no-repeat local,linear-gradient(270deg,var(--bg) 30%,#0000) 100% 0/40px 100% no-repeat local,linear-gradient(270deg,#ffb48a59,#0000) 100% 0/18px 100% no-repeat scroll}
 /* contact, from the menu on every page */
 .sheet[open]{display:block;position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:92dvh;overflow:auto;margin:0;padding:22px 22px calc(18px + env(safe-area-inset-bottom));border:0;border-top:1px solid #ffb48a40;border-radius:16px 16px 0 0;background:#17100c;color:#f8efe7}
 .sheet::backdrop{background:#000a}.sheet .hd2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sheet h2{font-size:28px;line-height:1.1;color:var(--gold)}.sheet button{min-height:44px;border:0;background:none;color:#e0d0c4;font:600 16px Geist,Arial,sans-serif;padding:0;cursor:pointer}
@@ -250,6 +265,7 @@ li:not(.open) .files{opacity:0;transform:translateY(10px)}li:not(.open) .shut{op
 }
 @media(max-width:760px) and (max-height:720px){.hero{padding-top:100px}.hero .pill{display:none}.hero .btns{margin-top:20px}}
 @media(max-width:375px){.reach{gap:6px}.reach a:not(.em){width:44px}.top a{padding:0 7px!important;font-size:13.5px!important}.reach .em{padding:0 9px;font-size:14px}}
+@media(max-width:350px){.win .side a{height:44px}.win .side a::after{display:none}}
 @media(max-width:340px){.hero h1{font-size:36px;padding:0 12px}.reach{flex-wrap:wrap}.top a{padding:0 5px!important;font-size:13px!important}}
 @media(max-width:760px) and (prefers-reduced-motion:no-preference){.sheet[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40%);opacity:0}}}
 /* reward emails: as wide as the phone allows, and nothing on top of the amount. A tap still opens them */
@@ -2974,6 +2990,21 @@ const m=document.querySelector('.moreme');m&&m.addEventListener('click',()=>{doc
 /* phones: the album you stop at slides its record out; tap a sleeve to bring it in, tap it again to open its full list */
 {const sh=document.querySelector('.records'),two=sh?[...sh.children]:[],phone=matchMedia('(max-width:760px)'),at=()=>{const c=phone.matches&&sh.scrollLeft>(sh.scrollWidth-sh.clientWidth)/2?1:0;two.forEach((a,i)=>a.classList.toggle('out',phone.matches&&i===c));sh.parentNode.classList.toggle('two',c===1)};
 if(two.length>1){at();sh.addEventListener('scroll',at,{passive:true});phone.addEventListener('change',at);two.forEach(a=>a.querySelector('.cover').addEventListener('click',()=>{if(!phone.matches)return;if(a.classList.contains('out'))a.querySelector('.btn.all').click();else sh.scrollTo({left:a.offsetLeft-two[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}))}}
+/* phones: rows that swipe say so. Dots show where you are, the arrows move one card; the two albums get a switch with their names */
+{const go=(row,i)=>{const k=[...row.children];row.scrollTo({left:k[i].offsetLeft-k[0].offsetLeft,behavior:calm?'auto':'smooth'})},
+near=row=>{const k=[...row.children];if(row.scrollLeft>=row.scrollWidth-row.clientWidth-4)return k.length-1;let b=0;k.forEach((e,i)=>{if(Math.abs(e.offsetLeft-k[0].offsetLeft-row.scrollLeft)<Math.abs(k[b].offsetLeft-k[0].offsetLeft-row.scrollLeft))b=i});return b},
+follow=(row,f)=>{let was=-1,wait=0;const at=()=>{wait=0;const i=near(row);if(i!==was)f(was=i)};row.addEventListener('scroll',()=>{wait||=requestAnimationFrame(at)},{passive:true});at()},
+arrow=(p,say)=>`<button type="button" aria-label="${say}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg></button>`;
+for(const [q,what] of [['.true','story'],['.exam ol','computer'],['.tools>div','tool']]){const row=document.querySelector(q);if(!row||row.children.length<2)continue;const n=document.createElement('nav');n.className='swipe';n.setAttribute('aria-label','More cards');
+  n.innerHTML='<span aria-hidden="true">'+'<i></i>'.repeat(row.children.length)+'</span>'+arrow('M19 12H5M11 6l-6 6 6 6','Previous '+what)+arrow('M5 12h14M13 6l6 6-6 6','Next '+what);row.after(n);const dots=$('i',n),[l,r]=$('button',n);let now=0;
+  l.addEventListener('click',()=>go(row,Math.max(0,now-1)));r.addEventListener('click',()=>go(row,Math.min(dots.length-1,now+1)));
+  follow(row,i=>{now=i;dots.forEach((d,k)=>d.classList.toggle('on',k===i));l.classList.toggle('no',!i);r.classList.toggle('no',i===dots.length-1);l.setAttribute('aria-disabled',!i);r.setAttribute('aria-disabled',i===dots.length-1)})}
+const shelf=document.querySelector('.records');if(shelf&&shelf.children.length>1){const n=document.createElement('nav');n.className='shelf';n.setAttribute('aria-label','Kinds of writeups');
+  [...shelf.children].forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a.querySelector('h3').textContent;b.addEventListener('click',()=>go(shelf,i));n.append(b)});shelf.before(n);const bs=$('button',n);follow(shelf,i=>bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i)))}
+// the menu marks the part you are in; writeups belong to Writeups
+const links=$('.top a:not([aria-label])'),parts=$('#home,#about,#findings,#writing,#chain,#tools,#contact');let part='';
+const mark=()=>{const k=document.querySelector('.view').hidden?'writing':part;links.forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+if('IntersectionObserver'in window){const io=new IntersectionObserver(x=>{for(const k of x)if(k.isIntersecting)part=k.target.id;mark()},{rootMargin:'-35% 0px -64% 0px'});parts.forEach(p=>io.observe(p));document.addEventListener('arrive',mark);mark()}}
 // the exam plays once when it comes into view, and again on request; without motion it simply shows the end
 const exam=document.querySelector('.exam'),stops=$('li',exam);let timers=[];
 const play=()=>{timers.forEach(clearTimeout);timers=[];exam.classList.add('playing');stops.forEach(l=>l.classList.remove('open','next-up'));
@@ -3037,16 +3068,25 @@ if(P>.002){vec3 q0=q;float half_=min(600.,w*.5),x=abs(p.x-w*.5);q=mix(q,bg,w>900
 o=vec4(q,1);}`));
 g.linkProgram(pr);
 if(!g.getProgramParameter(pr,g.LINK_STATUS))c.remove();else{g.useProgram(pr);const L={};for(const n of 'RMDTSANP')L[n]=g.getUniformLocation(pr,n);
+// Android phones: many have a small graphics chip, and drawing these lines on every frame made scrolling stutter. There they are drawn with fewer pixels, about 30 times a second,
+// and stand still while the page moves (only their brightness follows, which costs nothing). If frames still come late, it steps down again, at last to a still picture. iPhones and computers get the full version
+const droid=touch&&/Android/.test(navigator.userAgent);let lvl=droid?1:0,hold=0,free=0,late=0,seen=0,before=0,dim=1,due=true;
 let w=0,h=0,d=1,mx,my,tx=null,ty=null,t=6,last=0,near=1,sc=0,pp=0,wasAm=false;
-const size=()=>{const r=c.getBoundingClientRect();if(Math.abs(r.width-w)<1&&Math.abs(r.height-h)<1)return;w=r.width;h=r.height;d=Math.min(devicePixelRatio||1,w<700?2:1.5);c.width=Math.round(w*d);c.height=Math.round(h*d);g.viewport(0,0,c.width,c.height)};
-const draw=dt=>{const post=document.querySelector('.post:not([hidden])'),am=!!post&&post.classList.contains('am'),s=scrollY,ease=k=>calm?1:1-Math.exp(-dt*k);
-  const goal=(post?Math.max(.3,1-s/600):Math.max(.24,1-s/900))*(w<700?.72:1);if(am!==wasAm){wasAm=am;if(!calm)near=0}pp+=((post?1:0)-pp)*ease(5);near+=(goal-near)*ease(6);sc+=(s-sc)*ease(7);
+const size=re=>{const r=c.getBoundingClientRect();if(!re&&Math.abs(r.width-w)<1&&Math.abs(r.height-h)<1)return;w=r.width;h=r.height;d=Math.min(devicePixelRatio||1,lvl?[0,1.25,1,1][lvl]:w<700?2:1.5);c.width=Math.round(w*d);c.height=Math.round(h*d);g.viewport(0,0,c.width,c.height)};
+const aim=(post,s)=>(post?Math.max(.3,1-s/600):Math.max(.24,1-s/900))*(w<700?.72:1);
+const draw=dt=>{const post=document.querySelector('.post:not([hidden])'),am=!!post&&post.classList.contains('am'),s=scrollY,ease=k=>calm||lvl>2?1:1-Math.exp(-dt*k);
+  const goal=aim(post,s);if(am!==wasAm){wasAm=am;if(!calm)near=0}pp+=((post?1:0)-pp)*ease(5);near+=(goal-near)*ease(6);sc+=(s-sc)*ease(7);
   mx+=((tx??w*(.5+.34*Math.sin(t*.21)))-mx)*ease(2.4);my+=((ty??h*(.5+.3*Math.cos(t*.17)))-my)*ease(2.4);
   g.uniform2f(L.R,w,h);g.uniform2f(L.M,mx,my);g.uniform1f(L.D,d);g.uniform1f(L.T,t);g.uniform1f(L.S,sc);g.uniform1f(L.A,am?1:0);g.uniform1f(L.N,near);g.uniform1f(L.P,pp);g.drawArrays(g.TRIANGLES,0,3)};
-size();mx=w*.7;my=h*.5;draw(0);addEventListener('resize',()=>{size();draw(0)});
+size();mx=w*.7;my=h*.5;draw(0);addEventListener('resize',()=>{const a=w,b=h;size();if(!droid||a!==w||b!==h)draw(0)});
 if(calm){addEventListener('scroll',()=>draw(0),{passive:true});addEventListener('hashchange',()=>setTimeout(()=>draw(0)))}
 else{if(!touch){addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});document.documentElement.addEventListener('pointerleave',()=>tx=ty=null)}
-  const tick=n=>{requestAnimationFrame(tick);const dt=Math.min(.05,(n-last)/1000);last=n;surge*=Math.exp(-dt*2.6);t+=dt*(1+surge*7);draw(dt)};requestAnimationFrame(tick)}}}}
+  if(droid){addEventListener('scroll',()=>{hold=performance.now()+140;due=true},{passive:true,capture:true});document.addEventListener('arrive',()=>{free=performance.now()+400;due=true});c.style.willChange='opacity'}
+  // true when this frame can be skipped
+  const rest=n=>{const gap=n-before;before=n;if(n>3000&&gap<500){seen++;if(gap>25)late++;if(seen>=60){if(late>30&&lvl<3){lvl++;size(true);due=true}seen=late=0}}
+    if(n<hold&&n>free){dim=Math.min(1,aim(document.querySelector('.post:not([hidden])'),scrollY)/Math.max(near,.01));c.style.opacity=dim.toFixed(3);return true}
+    if(lvl>2?!due:n-last<(lvl>1?46:29))return true;due=false;if(dim<1){near*=dim;dim=1;c.style.opacity=''}return false};
+  const tick=n=>{requestAnimationFrame(tick);if(droid&&rest(n))return;const dt=Math.min(.05,(n-last)/1000);last=n;surge*=Math.exp(-dt*2.6);t+=dt*(1+surge*7);draw(dt)};requestAnimationFrame(tick)}}}}
 
 let pictures;
 // picture viewer for the writeups: tap a picture to open it. Arrow keys, arrows or a swipe move on; Escape, the X or the dark area closes
